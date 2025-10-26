@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopMart - E-commerce Modern</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="header-left">
+                    <span>Download App</span>
+                    <span>|</span>
+                    <span>Ikuti kami di</span>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <a href="#" class="notification"><i class="fas fa-bell"></i> Notifikasi</a>
+                    <a href="#" class="help"><i class="fas fa-question-circle"></i> Bantuan</a>
+                    <a href="#" class="language">Bahasa Indonesia <i class="fas fa-chevron-down"></i></a>
+                    <a href="#" class="register">Daftar</a>
+                    <span>|</span>
+                    <a href="#" class="login">Masuk</a>
+                </div>
+            </div>
+            
+            <div class="header-main">
+                <div class="logo">
+                    <h1><i class="fas fa-shopping-bag"></i> ShopMart</h1>
+                </div>
+                
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Cari produk, merek, atau toko...">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="search-suggestions">
+                        <div class="popular-searches">
+                            <span class="tag">iPhone 15</span>
+                            <span class="tag">Laptop Gaming</span>
+                            <span class="tag">Sepatu Nike</span>
+                            <span class="tag">Tas Wanita</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="cart-container">
+                        <button class="cart-btn" onclick="toggleCart()">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-badge" id="cartBadge">0</span>
+                        </button>
+                        <div class="cart-dropdown" id="cartDropdown">
+                            <div class="cart-header">
+                                <h3>Keranjang Belanja</h3>
+                            </div>
+                            <div class="cart-items" id="cartItems">
+                                <p class="empty-cart">Keranjang belanja kosong</p>
+                            </div>
+                            <div class="cart-footer">
+                                <button class="view-cart-btn">Lihat Keranjang</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="#" class="active"><i class="fas fa-home"></i> Beranda</a></li>
+                <li class="dropdown">
+                    <a href="#"><i class="fas fa-th-large"></i> Kategori <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#"><i class="fas fa-mobile-alt"></i> Elektronik</a></li>
+                        <li><a href="#"><i class="fas fa-tshirt"></i> Fashion Pria</a></li>
+                        <li><a href="#"><i class="fas fa-female"></i> Fashion Wanita</a></li>
+                        <li><a href="#"><i class="fas fa-baby"></i> Ibu & Bayi</a></li>
+                        <li><a href="#"><i class="fas fa-home"></i> Rumah & Hidup</a></li>
+                        <li><a href="#"><i class="fas fa-heartbeat"></i> Kesehatan</a></li>
+                        <li><a href="#"><i class="fas fa-dumbbell"></i> Olahraga</a></li>
+                        <li><a href="#"><i class="fas fa-car"></i> Otomotif</a></li>
+                    </ul>
+                </li>
+                <li><a href="#"><i class="fas fa-fire"></i> Flash Sale</a></li>
+                <li><a href="#"><i class="fas fa-percentage"></i> Voucher</a></li>
+                <li><a href="#"><i class="fas fa-globe"></i> Mall</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-slider">
+                <div class="slide active" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="slide-content">
+                        <h2>Flash Sale Hari Ini!</h2>
+                        <p>Diskon hingga 80% untuk produk pilihan</p>
+                        <button class="cta-btn">Belanja Sekarang</button>
+                    </div>
+                    <div class="slide-image">
+                        <i class="fas fa-shopping-bag" style="font-size: 100px; color: rgba(255,255,255,0.2);"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flash Sale Section -->
+    <section class="flash-sale">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-bolt"></i> Flash Sale</h2>
+                <div class="countdown">
+                    <span>Berakhir dalam:</span>
+                    <div class="timer">
+                        <span id="hours">02</span>:
+                        <span id="minutes">30</span>:
+                        <span id="seconds">45</span>
+                    </div>
+                </div>
+                <a href="#" class="see-all">Lihat Semua</a>
+            </div>
+            <div class="products-grid" id="flashSaleProducts">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2>Kategori</h2>
+            <div class="categories-grid">
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <span>Handphone & Tablet</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <span>Komputer & Laptop</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <span>Fashion Pria</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <span>Fashion Wanita</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <span>Ibu & Bayi</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <span>Rumah & Hidup</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <span>Kesehatan</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <span>Hobi & Koleksi</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Produk Terlaris</h2>
+                <div class="filters">
+                    <select id="sortFilter">
+                        <option value="popular">Terpopuler</option>
+                        <option value="newest">Terbaru</option>
+                        <option value="price-low">Harga Terendah</option>
+                        <option value="price-high">Harga Tertinggi</option>
+                        <option value="rating">Rating Tertinggi</option>
+                    </select>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+            <div class="load-more">
+                <button class="load-more-btn">Muat Lebih Banyak</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Layanan Pelanggan</h3>
+                    <ul>
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">Cara Pembelian</a></li>
+                        <li><a href="#">Pengiriman</a></li>
+                        <li><a href="#">Pengembalian Barang</a></li>
+                        <li><a href="#">Hubungi Kami</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Tentang ShopMart</h3>
+                    <ul>
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Karir</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Pembayaran</h3>
+                    <div class="payment-methods">
+                        <span>💳 Kartu Kredit</span>
+                        <span>🏦 Transfer Bank</span>
+                        <span>📱 E-Wallet</span>
+                        <span>💰 COD</span>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Ikuti Kami</h3>
+                    <div class="social-media">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="app-download">
+                        <h4>Download App</h4>
+                        <div class="download-buttons">
+                            <button>📱 App Store</button>
+                            <button>🤖 Google Play</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ShopMart. Semua hak cipta dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <div class="product-images">
+                    <img id="modalProductImage" src="" alt="">
+                </div>
+                <div class="product-info">
+                    <h2 id="modalProductTitle"></h2>
+                    <div class="rating">
+                        <div class="stars" id="modalProductStars"></div>
+                        <span id="modalProductReviews"></span>
+                    </div>
+                    <div class="price">
+                        <span class="current-price" id="modalCurrentPrice"></span>
+                        <span class="original-price" id="modalOriginalPrice"></span>
+                        <span class="discount" id="modalDiscount"></span>
+                    </div>
+                    <div class="shipping">
+                        <i class="fas fa-truck"></i>
+                        <span>Gratis Ongkir untuk pembelian minimal Rp 50.000</span>
+                    </div>
+                    <div class="quantity">
+                        <label>Jumlah:</label>
+                        <div class="quantity-control">
+                            <button onclick="decreaseQuantity()">-</button>
+                            <span id="quantity">1</span>
+                            <button onclick="increaseQuantity()">+</button>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="add-to-cart" onclick="addToCart()">Tambah ke Keranjang</button>
+                        <button class="buy-now">Beli Sekarang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/cart.js"></script>
+    <script src="scripts/search.js"></script>
+</body>
+</html>
